@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "Customer API",
+    "description": "Lab 8 REST API and DTO Pattern endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/customers"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all customers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}?page=0&size=5&sortBy=fullName&sortDir=asc"
+      }
+    },
+    {
+      "name": "Get customer by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/1"
+      }
+    },
+    {
+      "name": "Create customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerCode\": \"C006\",\n  \"fullName\": \"David Miller\",\n  \"email\": \"david.miller@example.com\",\n  \"phone\": \"+15550106\",\n  \"address\": \"999 Broadway, Seattle, WA 98101\",\n  \"status\": \"ACTIVE\"\n}"
+        },
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "Update customer",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerCode\": \"C006\",\n  \"fullName\": \"David Miller Jr.\",\n  \"email\": \"david.miller.jr@example.com\",\n  \"phone\": \"+15550107\",\n  \"address\": \"1000 Broadway, Seattle, WA 98101\",\n  \"status\": \"ACTIVE\"\n}"
+        },
+        "url": "{{baseUrl}}/6"
+      }
+    },
+    {
+      "name": "Partial update customer",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"David Partially Updated\"\n}"
+        },
+        "url": "{{baseUrl}}/6"
+      }
+    },
+    {
+      "name": "Delete customer",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/6"
+      }
+    },
+    {
+      "name": "Search customers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/search?keyword=john"
+      }
+    },
+    {
+      "name": "Filter by status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/status/ACTIVE"
+      }
+    },
+    {
+      "name": "Advanced search",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/advanced-search?name=jane&status=ACTIVE"
+      }
+    }
+  ]
+}

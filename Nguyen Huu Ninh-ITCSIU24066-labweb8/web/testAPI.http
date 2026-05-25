@@ -1,0 +1,51 @@
+### Get all customers with pagination and sorting
+GET http://localhost:8080/api/customers?page=0&size=5&sortBy=fullName&sortDir=asc
+
+### Get customer by ID
+GET http://localhost:8080/api/customers/1
+
+### Create customer
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "customerCode": "C006",
+  "fullName": "David Miller",
+  "email": "david.miller@example.com",
+  "phone": "+15550106",
+  "address": "999 Broadway, Seattle, WA 98101",
+  "status": "ACTIVE"
+}
+
+### Update customer with PUT
+PUT http://localhost:8080/api/customers/6
+Content-Type: application/json
+
+{
+  "customerCode": "C006",
+  "fullName": "David Miller Jr.",
+  "email": "david.miller.jr@example.com",
+  "phone": "+15550107",
+  "address": "1000 Broadway, Seattle, WA 98101",
+  "status": "ACTIVE"
+}
+
+### Partial update customer with PATCH
+PATCH http://localhost:8080/api/customers/6
+Content-Type: application/json
+
+{
+  "fullName": "David Partially Updated"
+}
+
+### Delete customer
+DELETE http://localhost:8080/api/customers/6
+
+### Search customers
+GET http://localhost:8080/api/customers/search?keyword=john
+
+### Filter by status
+GET http://localhost:8080/api/customers/status/ACTIVE
+
+### Advanced search
+GET http://localhost:8080/api/customers/advanced-search?name=jane&status=ACTIVE
